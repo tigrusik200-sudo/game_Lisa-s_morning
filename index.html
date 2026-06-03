@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>Lisa's morning</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        user-select: none;
+      }
+
+      body {
+        background: linear-gradient(135deg, #1a472a, #2d5a3b);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: "Courier New", monospace;
+      }
+
+      .game {
+        background: #f0edd0;
+        padding: 20px 30px;
+        border-radius: 32px;
+        box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+        text-align: center;
+      }
+
+      .restart-hint {
+        font-size: 14px;
+        font-weight: bold;
+        color: #ffb74d;
+        background: #2c2e24;
+        display: inline-block;
+        padding: 6px 18px;
+        border-radius: 40px;
+        margin-bottom: 12px;
+        letter-spacing: 1px;
+        font-family: "Courier New", monospace;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .restart-hint.show {
+        opacity: 1;
+      }
+
+      canvas {
+        display: block;
+        margin: 0 auto;
+        border-radius: 16px;
+        background: #fef9e8;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+      }
+
+      .info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 18px;
+        gap: 20px;
+        background: #2c2e24;
+        color: #fff1c1;
+        padding: 8px 22px;
+        border-radius: 50px;
+        font-weight: bold;
+        flex-wrap: wrap;
+      }
+
+      .status {
+        font-size: 12px;
+        background: #1e1e18;
+        color: #ffefb9;
+        padding: 5px 15px;
+        border-radius: 30px;
+        margin-top: 12px;
+      }
+
+      .best-score {
+        background: #f5a623;
+        color: #2c2e24;
+        padding: 4px 12px;
+        border-radius: 40px;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="game">
+      <div class="restart-hint" id="restartHint">
+        ⭐ PRESS SPACE TO RESTART ⭐
+      </div>
+
+      <canvas id="gameCanvas" width="800" height="200"></canvas>
+
+      <div class="info">
+        <span>LISA'S MORNING</span>
+        <span>🏆 SCORE: <span id="scoreValue">0</span></span>
+        <span class="best-score"
+          >🏅 BEST: <span id="bestScoreValue">0</span></span
+        >
+      </div>
+      <div class="status" id="statusMsg">⭐ WAKE UP AND RUN ⭐</div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
